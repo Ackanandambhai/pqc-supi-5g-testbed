@@ -1,0 +1,33 @@
+# Private keys and certificates (never commit)
+*.key
+*.pem
+*.p12
+tls/
+hnet/
+
+# Credentials
+*proxy*.conf
+95proxies
+.env
+*.gpg
+
+# Database dumps
+*.archive
+*.archive.gz
+mongodump/
+
+# Logs (large; keep only curated excerpts under evidence/)
+*.log
+*.log.*
+*.gz
+*-journal.txt
+
+# Build trees if UERANSIM is ever cloned inside the repo
+UERANSIM/
+build/
+cmake-build-*/
+
+# Editor / OS
+*.swp
+*~
+.DS_Store
