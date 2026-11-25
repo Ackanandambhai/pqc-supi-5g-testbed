@@ -1,0 +1,32 @@
+diff --git a/config/open5gs-gnb.yaml b/config/open5gs-gnb.yaml
+index c27b3468..83c8318d 100644
+--- a/config/open5gs-gnb.yaml
++++ b/config/open5gs-gnb.yaml
+@@ -6,12 +6,12 @@ idLength: 32        # NR gNB ID length in bits [22...32]
+ tac: 1              # Tracking Area Code
+ 
+ linkIp: 127.0.0.1   # gNB's local IP address for Radio Link Simulation (Usually same with local IP)
+-ngapIp: 127.0.0.1   # gNB's local IP address for N2 Interface (Usually same with local IP)
+-gtpIp: 127.0.0.1    # gNB's local IP address for N3 Interface (Usually same with local IP)
++ngapIp: 10.10.0.2
++gtpIp: 10.10.0.2
+ 
+ # List of AMF address information
+ amfConfigs:
+-  - address: 127.0.0.5
++  - address: 10.10.0.1
+     port: 38412
+ 
+ # List of supported S-NSSAIs by this gNB
+diff --git a/config/open5gs-ue.yaml b/config/open5gs-ue.yaml
+index dc28bc6c..bc15ef4e 100644
+--- a/config/open5gs-ue.yaml
++++ b/config/open5gs-ue.yaml
+@@ -69,7 +69,6 @@ configured-nssai:
+ # Default Configured NSSAI for this UE
+ default-nssai:
+   - sst: 1
+-    sd: 1
+ 
+ # Supported integrity algorithms by this UE
+ integrity:
