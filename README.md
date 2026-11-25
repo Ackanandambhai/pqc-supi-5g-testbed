@@ -1,9 +1,15 @@
 # PQC SUPI Protection in 5G: Open5GS + UERANSIM Testbed
 
-M.Tech (Information Security) thesis work, MNNIT Allahabad.
-**Thesis:** Evaluation and Analysis of a Post-Quantum Cryptography SUPI Protection Scheme in 5G.
+![Open5GS](https://img.shields.io/badge/Open5GS-2.8.0-blue) ![UERANSIM](https://img.shields.io/badge/UERANSIM-3.3.0-blue) ![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-orange) ![5G SA](https://img.shields.io/badge/5G-Standalone-green) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
+
+**Thesis:** Evaluation and Analysis of a Post-Quantum Cryptography SUPI Protection Scheme in 5G
+**Author:** Pankaj Kumar, M.Tech (Information Security)
+**Institute:** Motilal Nehru National Institute of Technology (MNNIT) Allahabad, Prayagraj
+**Status:** Testbed complete (Nov 2026) · thesis due April 2027
 
 This repository holds the 5G Standalone testbed used for the thesis: configurations, setup scripts, packet captures, measurement results and a step-by-step lab journal (Steps 1-127, Oct-Nov 2026).
+
+**Contents:** [Why this matters](#why-this-matters) · [Testbed](#testbed) · [Results](#results-so-far) · [Layout](#repository-layout) · [Quick start](#quick-start-on-a-prepared-machine) · [Roadmap](#roadmap) · [License](#license)
 
 ## Why this matters
 
@@ -21,15 +27,28 @@ $ python3 scripts/capture/decode-suci.py evidence/pcap/5g-ngap-registration.pcap
 
 ## Testbed
 
-```
- ran namespace (UERANSIM 3.3.0)            Ubuntu host (Open5GS 2.8.0)
- +---------------------------+            +----------------------------------------+
- | UE  uesimtun0 10.45.0.x   |  N1 (NAS)  | AMF  NGAP 10.10.0.1:38412  -- SBI --  AUSF/UDM/NRF/PCF
- |   | Uu (simulated)        | - - - - -> |  | SBI HTTP/2 :7777                    |
- | gNB 10.10.0.2 (veth)      |  N2 NGAP   | SMF  PFCP 127.0.0.4:8805               |
- |                           | ---------> |  | N4 PFCP                             |
- |                           |  N3 GTP-U  | UPF  GTP-U 10.10.0.1:2152 -- N6 --> ogstun 10.45.0.1 -> NAT eno1
- +---------------------------+ ---------> +----------------------------------------+
+```mermaid
+flowchart LR
+  subgraph RAN["ran namespace · UERANSIM 3.3.0"]
+    UE["UE (nr-ue)<br/>uesimtun0 10.45.0.x<br/>SUPI, K, OPc"]
+    GNB["gNB (nr-gnb)<br/>10.10.0.2"]
+  end
+  subgraph CORE["Ubuntu host · Open5GS 2.8.0"]
+    AMF["AMF<br/>NGAP 10.10.0.1:38412"]
+    UDM["AUSF · UDM · NRF · PCF<br/>SIDF: SUCI → SUPI (thesis)"]
+    SMF["SMF<br/>PFCP 127.0.0.4:8805"]
+    UPF["UPF<br/>GTP-U 10.10.0.1:2152<br/>PFCP 172.31.132.17:8805"]
+    DN["Data network<br/>ogstun 10.45.0.1 → NAT eno1"]
+  end
+  UE <-->|"Uu (simulated, UDP 4997)"| GNB
+  UE -.->|"N1 NAS"| AMF
+  GNB <-->|"N2 NGAP / SCTP"| AMF
+  GNB <-->|"N3 GTP-U / UDP"| UPF
+  AMF <-->|"SBI HTTP/2"| UDM
+  AMF <-->|"SBI HTTP/2"| SMF
+  SMF <-->|"N4 PFCP / UDP"| UPF
+  UPF <-->|"N6"| DN
+  style UDM fill:#dbeafe,stroke:#2563eb,stroke-width:2px
 ```
 
 | Item | Value |
@@ -87,3 +106,12 @@ Private keys (`/etc/open5gs/tls/*.key`, `/etc/open5gs/hnet/*.key`), the MongoDB 
 ## Roadmap
 
 Dec 2026 baseline with ECIES Profile A/B · Jan 2027 ML-KEM benchmarks and scheme design · Feb implementation in UERANSIM + Open5GS SIDF · Mar evaluation · Apr thesis. Details: [`docs/thesis-roadmap.md`](docs/thesis-roadmap.md).
+
+## License
+
+Scripts, documentation and evidence in this repository: [MIT](LICENSE), © 2026 Pankaj Kumar, MNNIT Allahabad.
+Configuration files under `configs/` are derived from [Open5GS](https://github.com/open5gs/open5gs) (AGPL-3.0) and [UERANSIM](https://github.com/aligungr/UERANSIM) (GPL-3.0) and remain under those licenses.
+
+## Acknowledgements
+
+MNNIT Allahabad, for the lab machine and network access. Open5GS and UERANSIM projects for the open-source 5G stack.
