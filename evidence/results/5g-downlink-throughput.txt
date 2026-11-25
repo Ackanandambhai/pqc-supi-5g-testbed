@@ -1,0 +1,30 @@
+Connecting to host 10.45.0.1, port 5201
+Reverse mode, remote host 10.45.0.1 is sending
+[  5] local 10.45.0.5 port 56313 connected to 10.45.0.1 port 5201
+[ ID] Interval           Transfer     Bitrate
+[  5]   0.00-1.00   sec  79.6 MBytes   668 Mbits/sec                  
+[  5]   1.00-2.00   sec  82.6 MBytes   693 Mbits/sec                  
+[  5]   2.00-3.00   sec  81.6 MBytes   685 Mbits/sec                  
+[  5]   3.00-4.00   sec  81.6 MBytes   685 Mbits/sec                  
+[  5]   4.00-5.00   sec  81.9 MBytes   687 Mbits/sec                  
+[  5]   5.00-6.00   sec  82.6 MBytes   693 Mbits/sec                  
+[  5]   6.00-7.00   sec  81.8 MBytes   686 Mbits/sec                  
+[  5]   7.00-8.00   sec  82.8 MBytes   694 Mbits/sec                  
+[  5]   8.00-9.00   sec  82.2 MBytes   690 Mbits/sec                  
+[  5]   9.00-10.00  sec  84.0 MBytes   705 Mbits/sec                  
+[  5]  10.00-11.00  sec  81.5 MBytes   684 Mbits/sec                  
+[  5]  11.00-12.00  sec  82.4 MBytes   691 Mbits/sec                  
+[  5]  12.00-13.00  sec  84.2 MBytes   707 Mbits/sec                  
+[  5]  13.00-14.00  sec  84.2 MBytes   707 Mbits/sec                  
+[  5]  14.00-15.00  sec  83.4 MBytes   699 Mbits/sec                  
+[  5]  15.00-16.00  sec  83.8 MBytes   703 Mbits/sec                  
+[  5]  16.00-17.00  sec  82.1 MBytes   689 Mbits/sec                  
+[  5]  17.00-18.00  sec  82.0 MBytes   688 Mbits/sec                  
+[  5]  18.00-19.00  sec  84.5 MBytes   709 Mbits/sec                  
+[  5]  19.00-20.00  sec  79.1 MBytes   664 Mbits/sec                  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-20.00  sec  1.61 GBytes   692 Mbits/sec  1502             sender
+[  5]   0.00-20.00  sec  1.61 GBytes   691 Mbits/sec                  receiver
+
+iperf Done.
