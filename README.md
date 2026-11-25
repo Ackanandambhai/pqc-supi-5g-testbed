@@ -2,14 +2,14 @@
 
 ![Open5GS](https://img.shields.io/badge/Open5GS-2.8.0-blue) ![UERANSIM](https://img.shields.io/badge/UERANSIM-3.3.0-blue) ![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04-orange) ![5G SA](https://img.shields.io/badge/5G-Standalone-green) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
 
-**Thesis:** Evaluation and Analysis of a Post-Quantum Cryptography SUPI Protection Scheme in 5G
-**Author:** Pankaj Kumar, M.Tech (Information Security)
-**Institute:** Motilal Nehru National Institute of Technology (MNNIT) Allahabad, Prayagraj
-**Status:** Testbed complete (Nov 2026) · thesis due April 2027
+Thesis: Evaluation and Analysis of a Post-Quantum Cryptography SUPI Protection Scheme in 5G
+Author: Anand Kumar, M.Tech (Information Security)
+Institute: Motilal Nehru National Institute of Technology (MNNIT) Allahabad, Prayagraj
+Status: Testbed complete (Nov 2026) · thesis due April 2027
 
 This repository holds the 5G Standalone testbed used for the thesis: configurations, setup scripts, packet captures, measurement results and a step-by-step lab journal (Steps 1-127, Oct-Nov 2026).
 
-**Contents:** [Why this matters](#why-this-matters) · [Testbed](#testbed) · [Results](#results-so-far) · [Layout](#repository-layout) · [Quick start](#quick-start-on-a-prepared-machine) · [Roadmap](#roadmap) · [License](#license)
+Contents: [Why this matters](#why-this-matters) · [Testbed](#testbed) · [Results](#results-so-far) · [Layout](#repository-layout) · [Quick start](#quick-start-on-a-prepared-machine) · [Roadmap](#roadmap) · [License](#license)
 
 ## Why this matters
 
@@ -109,7 +109,7 @@ Dec 2026 baseline with ECIES Profile A/B · Jan 2027 ML-KEM benchmarks and schem
 
 ## License
 
-Scripts, documentation and evidence in this repository: [MIT](LICENSE), © 2026 Pankaj Kumar, MNNIT Allahabad.
+Scripts, documentation and evidence in this repository: [MIT](LICENSE), © 2026 Anand Kumar(2025is04), MNNIT Allahabad.
 Configuration files under `configs/` are derived from [Open5GS](https://github.com/open5gs/open5gs) (AGPL-3.0) and [UERANSIM](https://github.com/aligungr/UERANSIM) (GPL-3.0) and remain under those licenses.
 
 ## Acknowledgements
