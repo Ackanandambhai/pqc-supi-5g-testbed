@@ -1,0 +1,27 @@
+default via 172.31.132.1 dev eno1 proto static metric 20100 
+10.10.0.0/24 dev veth-ran proto kernel scope link src 10.10.0.1 
+10.45.0.0/16 dev ogstun proto kernel scope link src 10.45.0.1 
+10.45.0.0/16 dev ogstun proto static scope link 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.31.132.0/22 dev eno1 proto kernel scope link src 172.31.132.17 metric 100 
+local 10.10.0.1 dev veth-ran table local proto kernel scope host src 10.10.0.1 
+broadcast 10.10.0.255 dev veth-ran table local proto kernel scope link src 10.10.0.1 
+local 10.45.0.1 dev ogstun table local proto kernel scope host src 10.45.0.1 
+broadcast 10.45.255.255 dev ogstun table local proto kernel scope link src 10.45.0.1 
+local 127.0.0.0/8 dev lo table local proto kernel scope host src 127.0.0.1 
+local 127.0.0.1 dev lo table local proto kernel scope host src 127.0.0.1 
+broadcast 127.255.255.255 dev lo table local proto kernel scope link src 127.0.0.1 
+local 172.17.0.1 dev docker0 table local proto kernel scope host src 172.17.0.1 
+broadcast 172.17.255.255 dev docker0 table local proto kernel scope link src 172.17.0.1 linkdown 
+local 172.31.132.17 dev eno1 table local proto kernel scope host src 172.31.132.17 
+broadcast 172.31.135.255 dev eno1 table local proto kernel scope link src 172.31.132.17 
+2001:db8:cafe::/48 dev ogstun proto kernel metric 256 pref medium
+2001:db8:cafe::/48 dev ogstun proto static metric 1024 pref medium
+fe80::/64 dev veth-ran proto kernel metric 256 pref medium
+fe80::/64 dev ogstun proto kernel metric 256 pref medium
+local ::1 dev lo table local proto kernel metric 0 pref medium
+local 2001:db8:cafe::1 dev ogstun table local proto kernel metric 0 pref medium
+local fe80::b90:a6e6:e891:f175 dev ogstun table local proto kernel metric 0 pref medium
+local fe80::98e6:cbff:fefb:7a56 dev veth-ran table local proto kernel metric 0 pref medium
+multicast ff00::/8 dev veth-ran table local proto kernel metric 256 pref medium
+multicast ff00::/8 dev ogstun table local proto kernel metric 256 pref medium

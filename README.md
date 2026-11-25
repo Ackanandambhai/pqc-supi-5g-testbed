@@ -83,9 +83,9 @@ All numbers come from a simulated RAN on one PC and are not 5G radio performance
 | `scripts/` | Namespace setup, UE data path (NAT/routes), gNB/UE start, config installer |
 | `scripts/capture/` | Registration capture, NAS listing, GTP-U TEIDs, iperf3, SUCI decoder |
 | `systemd/` | `5g-network.service` and AMF/UPF ordering drop-ins |
-| `evidence/` | PCAPs and result files, indexed in `evidence/README.md` |
-| `docs/` | Rebuild guide, config changes, tool installation, thesis roadmap, lab journal |
-| `environment/` | OS, kernel, CPU and package versions of the lab PC |
+| `evidence/` | PCAPs, result files and key Open5GS log lines, indexed in `evidence/README.md` |
+| `docs/` | Study guide, progress review, rebuild guide, config changes, tool installation, thesis roadmap, lab journal |
+| `environment/` | OS, kernel, CPU and package versions; network snapshot (interfaces, routes, iptables, sockets) |
 
 ## Quick start (on a prepared machine)
 

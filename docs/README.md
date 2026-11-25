@@ -2,6 +2,8 @@
 
 | Document | Read it when |
 | --- | --- |
+| [study-guide.md](study-guide.md) | You want to understand registration, 5G-AKA, PFCP, GTP-U and the SUCI, explained with this testbed's captures |
+| [progress-review-2026-11-27.md](progress-review-2026-11-27.md) | You are preparing the 3rd-semester review: slide outline, checklist, strongest evidence |
 | [reproduce.md](reproduce.md) | You want to rebuild the testbed from a clean Ubuntu 24.04 |
 | [config-changes.md](config-changes.md) | You want to know which config lines changed from the defaults, and why |
 | [tools-install.md](tools-install.md) | You need Git, Wireshark, Docker, TShark or iperf3 behind the campus proxy |

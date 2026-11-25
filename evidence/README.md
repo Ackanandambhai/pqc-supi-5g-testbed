@@ -23,6 +23,12 @@ Captured on the lab PC between 21 and 23 November 2026. Open the PCAPs in Wiresh
 | `5g-downlink-throughput.txt` | 125.4 | 1.61 GBytes in 20 s, 691 Mbps, 1,502 retransmissions |
 | `5g-tcp-retransmission-test.txt` | 127 | Repeat uplink with congestion window: 779 Mbps, 1,140 retransmissions, cwnd 93-150 KBytes |
 
+## Logs (`logs/`)
+
+| File | What it shows |
+| --- | --- |
+| `key-events.md` | Verbatim Open5GS log lines for each milestone: gNB N2 accepted, null-scheme SUCI `suci-0-999-70-0000-0-0-0000000001`, Synch failure and Registration complete, PFCP failures to 127.0.0.7, PFCP associated after the fix, UE IPs 10.45.0.2 and 10.45.0.5 |
+
 ## Reproduce a check
 
 ```bash
