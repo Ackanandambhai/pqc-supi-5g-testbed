@@ -1,0 +1,12 @@
+[Unit]
+Description=5G Virtual Network for Open5GS and UERANSIM
+After=local-fs.target
+Before=open5gs-amfd.service open5gs-upfd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/setup-5g-network.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
